@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focus Mode - Study Smarter</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+            
+            margin: 0;
+            padding: 0;
+            
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #fafafa;
+            color: #1a1a1a;
+            line-height: 1.6;
+            overflow-x: hidden;
+            box-sizing: border-box;
+        }
+
+        .container {
+            width: 100%;
+            position: absolute;
+            left: 150px;
+            scroll-behavior: smooth;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+            padding: 120px 24px;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #0a0a0a;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 14px 40px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .cta-button:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 80px 24px;
+            width: 100%;
+            
+        }
+        
+        section > * {
+            
+            max-width: 16000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: #0a0a0a;
+            text-align: center;
+        }
+
+        section h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #1a1a1a;
+            margin-top: 30px;
+        }
+
+        section p {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 16px;
+            line-height: 1.8;
+        }
+
+        section ul, section ol {
+            margin-left: 24px;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        section li {
+            margin-bottom: 12px;
+            line-height: 1.8;
+        }
+
+        .placeholder-image {
+            display: inline-block;
+            padding: 0;
+            margin: 0;
+            line-height: 0;
+        }
+
+        .placeholder-image img {
+            display: block;
+            border-radius: 10px;
+            position: relative;
+            left: 300px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+            margin: 40px 0;
+        }
+
+        .insight-box {
+            background: #f9fafb;
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 4px solid #2563eb;
+            margin: 20px 0;
+        }
+
+        .insight-box strong {
+            color: #0a0a0a;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .insight-box p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .feature-list {
+            display: grid;
+            gap: 16px;
+            margin: 30px 0;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .feature-item .icon {
+            width: 24px;
+            height: 24px;
+            color: #2563eb;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .feature-item strong {
+            color: #0a0a0a;
+            display: block;
+        }
+
+        .feature-item p {
+            margin: 4px 0 0 0;
+            font-size: 0.95rem;
+        }
+
+        .highlight {
+            background: #eff6ff;
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid #bfdbfe;
+            margin: 40px 0;
+        }
+
+        .highlight h3 {
+            margin-top: 0;
+            color: #1e40af;
+        }
+
+        /* Section Alternation */
+        section:nth-child(odd) {
+            background: #ffffff;
+        }
+
+        section:nth-child(even) {
+            background: #f9fafb;
+        }
+
+        footer {
+            background: #1f2937;
+            color: #e5e7eb;
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        footer p {
+            color: #d1d5db;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            section h3 {
+                font-size: 1.3rem;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .placeholder-image {
+                height: 300px;
+            }
+        }
+
+        /* Fade-in animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        section {
+            animation: fadeIn 0.6s ease-out;
+        }
+    </style>
+  
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+ </head>
+
+ <body>
+
+    <div class="container">
+    <!-- Hero Section -->
+        <section class="hero">
+            <h1>Focus Mode</h1>
+            <p>A smarter way for students to study, retain information, and stay organized</p><button class="cta-button">Learn More</button>
+        </section><!-- Project Overview -->
+
+        <section>
+            <h2>Project Overview</h2>
+            <p>This project focused on designing a study support tool aimed at improving how college students study, retain information, and stay organized. Through user research, we identified key challenges such as low motivation, difficulty retaining complex material, and lack of structure.</p>
+            <p>Our final direction combines interactive learning, repetition, and organizational tools into a single streamlined system that helps students study more effectively and consistently.</p>
+            <div class="placeholder-image">
+    
+                <img src = "photo1.png">
+
+            </div>
+        </section>
+
+        <section>
+            <h2>Research Process</h2>
+
+            <h3>Study Design</h3>
+
+            <p>We conducted in-person interviews with 8 participants between 03/23/26 and 04/06/26, all of whom were college students or graduates with experience studying academic material. Each participant answered 10 structured questions, with follow-up questions asked in real time to gain deeper insights.</p>
+            <p>Participants were selected from diverse academic backgrounds to capture a wide range of study habits, challenges, and strategies. This approach allowed us to better understand behaviors like motivation, organization, and memory retention—areas that are difficult to fully capture through surveys alone.</p>
+
+            <div class="highlight">
+
+                <h3>Central Research Question</h3>
+
+                <p><strong>How do college students currently study, and what challenges do they face that could be addressed through a study support tool?</strong></p>
+
+            </div>
+
+        </section>
+
+        <section>
+
+            <h2>Design Development</h2>
+
+            <p>From our research, we identified several key patterns: lack of motivation, need for reminders, difficulty retaining complex information, and struggles with organization. These patterns were grouped into broader themes that guided our design direction.</p>
+
+            <h3>Initial Prototypes</h3>
+
+            <p>We developed two low-fidelity prototypes:</p>
+
+            <div class="feature-list">
+
+                <div class="feature-item">
+                    <i class="icon" data-lucide="square-check"></i>
+                <div>
+
+                <strong>Prototype 1: Interactive Learning</strong>
+                <p>An interactive flashcard-style interface focused on engagement and active recall</p>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <i class="icon" data-lucide="square-check"></i>
+                
+                <strong>Prototype 2: Organizational System</strong>
+
+                <p>A structured organizational system for tracking study materials, schedules, and progress</p>
+                
+            </div>
+    
+            <p style="font-style: italic; color: #6b7280; margin-top: 20px;">These prototypes were intentionally simple, allowing us to focus on layout, functionality, and user flow rather than visual design.</p>
+            <div class="placeholder-image">
+     
+                <img src = "photo2.png">
+
+            </div>
+
+        </section>
+
+        <section>
+
+            <h2>Redesign &amp; Refinement</h2>
+
+            <p>During reflection, we realized that each prototype solved only part of the problem:</p>
+
+            <div class="insight-box">
+                <strong>Prototype 1</strong>
+                <p>Improved engagement but lacked structure</p>
+            </div>
+
+            <div class="insight-box">
+                <strong>Prototype 2</strong>
+                <p>Improved organization but lacked interactivity</p>
+            </div>
+
+            <h3>Our Solution</h3>
+
+            <p>This led us to refine our direction by combining both concepts into a more cohesive system. We prioritized:</p>
+            <div class="feature-list">
+            <div class="feature-item">
+            <i class="icon" data-lucide="check"></i>
+            <div>
+            <strong>Clearer Feature Definition</strong>
+            <p>Making features more clearly defined (e.g., what "interactive learning" actually includes)</p>
+            </div>
+        </div>
+
+        <div class="feature-item">
+            <i class="icon" data-lucide="check"></i>
+            <div>
+            <strong>Improved Usability</strong>
+            <p>Ensuring users can navigate without guidance</p>
+        </div>
+        </div>
+
+        <div class="feature-item">
+            <i class="icon" data-lucide="check"></i>
+            <div>
+            <strong>Balanced System</strong>
+            <p>Creating a more balanced system that supports both studying and planning</p>
+        </div>
+
+        </div>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>Evaluation</h2>
+        <p>Our evaluation focused on how well the design addressed the original research themes:</p>
+        <div class="grid-2">
+            <div>
+            <h3>What Worked Well</h3>
+            <div class="insight-box">
+                <strong>Motivation</strong>
+                <p>Interactive elements increased engagement</p>
+            </div>
+
+        <div class="insight-box">
+            <strong>Retention</strong>
+            <p>Repetition-based tools supported memory</p>
+        </div>
+
+        <div class="insight-box">
+            <strong>Organization</strong>
+            <p>Structured tracking reduced overwhelm</p>
+        </div>
+
+        </div>
+
+        <div>
+            <h3>Recognized Limitations</h3>
+            <div class="insight-box">
+            <strong>Repetition Fatigue</strong>
+            <p>Can become tedious if overused</p>
+        </div>
+
+        <div class="insight-box">
+            <strong>Complex Problem</strong>
+            <p>Not all motivation issues can be solved through design alone</p>
+        </div>
+
+        <div class="insight-box">
+            <strong>External Factors</strong>
+            <p>Time constraints and external factors still impact study behavior</p>
+        </div>
+
+        </div>
+        </div>
+
+   </section>
+
+   <section>
+        <h2>Final Design Direction</h2>
+        <p>Our final design is a hybrid study tool that integrates three core components:</p>
+        <div class="feature-list">
+            <div class="feature-item">
+                <i class="icon" data-lucide="zap"></i>
+                <div>
+                <strong>Interactive Learning</strong>
+                <p>Active recall, quizzes, and visual elements to boost engagement</p>
+            </div>
+        </div>
+
+        <div class="feature-item">
+            <i class="icon" data-lucide="repeat-2"></i>
+            <div>
+            <strong>Repetition-Based Study Features</strong>
+            <p>Proven techniques for memory retention and long-term recall</p>
+        </div>
+        </div>
+
+        <div class="feature-item">
+            <i class="icon" data-lucide="calendar"></i>
+            <div>
+            <strong>Organizational Tools</strong>
+            <p>Reminders, schedules, and progress tracking to reduce overwhelm</p>
+        </div>
+
+        </div>
+        </div>
+
+        <div class="highlight">
+            <h3>The Goal</h3>
+            <p>Create a system that is engaging, efficient, and structured—allowing students to spend less time preparing to study and more time actually learning.</p>
+        </div>
+
+        <div class="placeholder-image">
+
+            <img src = "photo3.png">
+
+        </div>
+
+    </section>
+
+    <section>
+        <h2>Reflection &amp; Learning</h2>
+        <h3>What We Learned About Our Users</h3>
+        <p>Students don't struggle with just one aspect of studying; it's a combination of motivation, organization, and retention. Many students already know effective strategies (like repetition), but they don't consistently use them because they feel boring or time-consuming. Students also value efficiency and want tools that reduce effort while improving results.</p>
+        <h3>What We Would Do Differently</h3>
+
+        <ul>
+            <li>Test prototypes with users earlier to gather feedback sooner</li>
+            <li>Narrow our focus to one core feature earlier in the process</li>
+            <li>Define "interactive learning" more concretely from the beginning</li>
+        </ul>
+
+        <p style="font-size: 0.95rem; color: #6b7280; margin-top: 20px;">This would have helped us avoid some confusion and create a more refined prototype faster.</p>
+        <h3>Where Our Design Still Falls Short</h3>
+        <p>The design still lacks:</p>
+
+        <ul>
+            <li>Fully detailed features (some ideas remain too broad)</li>
+            <li>Clear differentiation from existing tools (e.g., calendars or flashcard apps)</li>
+            <li>Consideration of long-term user engagement (avoiding burnout or boredom)</li>
+        </ul>
+
+        <p style="font-size: 0.95rem; color: #6b7280; margin-top: 20px;">Additionally, motivation is a complex issue that cannot be fully solved through design alone.</p>
+        <h3>Key Tradeoffs We Made</h3>
+        <div class="feature-list">
+            <div class="feature-item">
+                <i class="icon" data-lucide="layers"></i>
+                <div>
+                <strong>Breadth vs. Depth</strong>
+                <p>We explored multiple features instead of fully developing one</p>
+            </div>
+         </div>
+
+        <div class="feature-item">
+            <i class="icon" data-lucide="minimize-2"></i>
+            <div>
+            <strong>Simplicity vs. Detail</strong>
+            <p>We kept prototypes low-fidelity to focus on concepts rather than polished visuals</p>
+            </div>
+
+        </div>
+        <div class="feature-item">
+            <i class="icon" data-lucide="target"></i>
+            <div>
+            <strong>Innovation vs. Feasibility</strong>
+            <p>We stayed within realistic, buildable ideas rather than overly complex solutions</p>
+            </div>
+        </div>
+
+        </div>
+        <h3>How Our Thinking Evolved</h3>
+        <p>Initially, we focused on improving study tools—mainly flashcards and repetition. Over time, our thinking shifted as we realized the problem was broader. Studying effectively isn't just about tools; it's about motivation, structure, and efficiency working together.</p>
+        <p>This led us to move from a single-feature solution to a holistic system that supports the full study process. Our final design reflects a deeper understanding of user needs and a more integrated approach to solving them.</p>
+    </section>
+
+    <footer>
+        <p><strong>Focus Mode</strong> — Study Smarter, Learn Faster</p>
+        <p style="margin-top: 20px; font-size: 0.85rem; color: #9ca3af;">Class Project | User Research &amp; Design</p>
+    </footer>
+    </div>
+  
+</body>
+</html>
